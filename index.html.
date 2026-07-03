@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow by Angie | Premium Skincare</title>
+    <!-- Modern Typography for Skincare Brands -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-yellow: #FFDE6A; /* Your personalized header yellow */
+            --dark-charcoal: #2C2C2C;
+            --soft-cream: #FAF8F5;
+            --white: #FFFFFF;
+            --muted-gray: #757575;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-charcoal);
+            background-color: var(--soft-cream);
+            line-height: 1.6;
+        }
+
+        /* Personalized Yellow Header */
+        header {
+            background-color: var(--primary-yellow);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-charcoal);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero / Introduction Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5rem 5%;
+            min-height: 70vh;
+            background: linear-gradient(180deg, var(--primary-yellow) 0%, var(--soft-cream) 100%);
+        }
+
+        .hero-content {
+            max-width: 50%;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--muted-gray);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--dark-charcoal);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            background-color: #000000;
+        }
+
+        .hero-main-img {
+            width: 40%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Products & Collections Grid */
+        .products {
+            padding: 5rem 5%;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted-gray);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .product-card {
+            background-color: var(--soft-cream);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Results / Progress Section */
+        .progress-section {
+            padding: 5rem 5%;
+            background-color: var(--soft-cream);
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .progress-card {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .progress-img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* Two-way Email Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background-color: var(--white);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--soft-cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 6px;
+            font-family: var(--font-body);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--dark-charcoal);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-yellow);
+            color: var(--dark-charcoal);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #f3ce49;
+        }
+
+        footer {
+            background-color: var(--dark-charcoal);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero-content { max-width: 100%; margin-bottom: 2rem; }
+            .hero-main-img { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section with Personal Yellow Background -->
+    <header>
+        <div class="logo">Glow by Angie</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Our Collection</a></li>
+                <li><a href="#progress">Results</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero / Showcase Introduction -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Reveal Your Purest Radiance</h1>
+            <p>Welcome to Glow by Angie. Discover tailored treatments engineered to target stretch marks, cleanse deeply, and leave your skin beautifully unified.</p>
+            <a href="#products" class="cta-btn">View Best Sellers</a>
+        </div>
+        <!-- Featuring your premium lifestyle aesthetic image -->
+        <img src="https://i.postimg.cc/FzBSc1Yv/0f0fcd84-0e8d-4083-99f6-cd1a9fc4ff00.jpg" alt="Glow by Angie Premium Oil Showcase" class="hero-main-img">
+    </section>
+
+    <!-- Products Collection Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">The Care Essentials</h2>
+        <p class="section-subtitle">Specially curated sets designed for maximum skin recovery and daily nourishment.</p>
+        
+        <div class="product-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <img src="https://i.postimg.cc/d3xCdDh0/4a94785f-92f9-4896-856f-409f867542c1.jpg" alt="Best Combo Package" class="product-img">
+                <h3>The Best Combo Set</h3>
+                <p style="color: var(--muted-gray); margin-bottom: 1rem;">Complete routine including Cleansing Ball, Konjac Sponge, & Stretch Mark Balm.</p>
+                <a href="#contact" class="cta-btn">Order Package</a>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <img src="https://i.postimg.cc/Gt5DY94r/3e04ccce-bb08-4cfb-918d-19701ef2b6d8.jpg" alt="Anti Stretch Mark Oil and Balm" class="product-img">
+                <h3>Anti Stretch Mark Duo</h3>
+                <p style="color: var(--muted-gray); margin-bottom: 1rem;">Powerful repair kit featuring the targeted Anti Stretch Mark Oil and Balm.</p>
+                <a href="#contact" class="cta-btn">Order Package</a>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <img src="https://i.postimg.cc/cCb3Y6vd/42260df6-2a81-407e-945e-1a2f0dd9966f.jpg" alt="Premium Konjac & Balm Kit" class="product-img">
+                <h3>Advanced Pretech Mark Kit</h3>
+                <p style="color: var(--muted-gray); margin-bottom: 1rem;">Specialized natural exfoliator & defensive hydration set.</p>
+                <a href="#contact" class="cta-btn">Order Package</a>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <img src="https://i.postimg.cc/Gt2YHvm2/30b83713-0711-4a6f-81e1-4e3614e81e5d.jpg" alt="Full Cleansing Ball Routine Set" class="product-img">
+                <h3>Ultimate Cleansing Routine</h3>
+                <p style="color: var(--muted-gray); margin-bottom: 1rem;">All-skin types balancing combo setup.</p>
+                <a href="#contact" class="cta-btn">Order Package</a>
+            </div>
+
+            <!-- Product Card 5 -->
+            <div class="product-card">
+                <img src="https://i.postimg.cc/3NcGpWkJ/77518afc-75b7-4266-9c10-22e5641adcc1.jpg" alt="Premium Turnplate Display Set" class="product-img">
+                <h3>Glow Glow Treatment Set</h3>
+                <p style="color: var(--muted-gray); margin-bottom: 1rem;">Our signature collection arranged for specialized premium daily application.</p>
+                <a href="#contact" class="cta-btn">Order Package</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Treatment Progress / Proof Section -->
+    <section class="progress-section" id="progress">
+        <h2 class="section-title">Real Progress, Real Results</h2>
+        <p class="section-subtitle">See actual before-and-after tracking of individuals using our treatment lines.</p>
+        
+        <div class="progress-grid">
+            <div class="progress-card">
+                <img src="https://i.postimg.cc/qq5KngNT/b4e54fd5-adb7-4659-b65f-422873a8be5c.jpg" alt="Skin Recovery Proof" class="progress-img">
+            </div>
+            <div class="progress-card">
+                <img src="https://i.postimg.cc/2y6vVnSS/ddb4e523-aa5e-4b21-b9b2-3aa625f69575.jpg" alt="Stretch Mark Treatment Progress" class="progress-img">
+            </div>
+            <div class="progress-card">
+                <img src="https://i.postimg.cc/HnhM5jrW/316627c7-cc0e-4f93-af6e-7cfbdc86fc32.jpg" alt="Dermal Improvement Progress Tracker" class="progress-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Contact Section (Two-Way Emails Supported) -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Send An Inquiry</h2>
+        <p class="section-subtitle">Have questions or want to make an order? Send a message directly to Angie's inbox.</p>
+        
+        <div class="contact-container">
+            <!-- 
+                INSTRUCTIONS FOR FUNCTIONAL ROUTING:
+                1. Go to formspree.io and make a free account.
+                2. Create a form and get your custom ID.
+                3. Replace "YOUR_FORMSPREE_ID_HERE" in the action attribute below with that ID!
+            -->
+            <form action="https://formspree.io/f/mlgyaboq" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" name="name" id="name" required placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Your Email Address</label>
+                    <!-- name="_replyto" maps their mail to your inbox client for quick direct replies -->
+                    <input type="email" name="_replyto" id="email" required placeholder="yourname@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message / Order Details</label>
+                    <textarea name="message" id="message" rows="5" required placeholder="Tell us which products you are interested in..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <p>&copy; 2026 Glow by Angie. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
